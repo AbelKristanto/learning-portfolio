@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <base target="_self">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Abel Kristanto Widodo — AI & Data Science Mentor</title>
@@ -11,16 +12,1091 @@
   <meta property="og:type" content="profile">
   <meta name="theme-color" content="#F7F6F2">
   <link rel="canonical" href="https://learning.abelkrw.my.id/">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <script>window.PORTFOLIO_API = "https://script.google.com/macros/s/AKfycbxv85XE0oB_yYSS0YBcdE1BHQMuPqR8EynwbR-eCx7pDKJLDhdCI1IQjMgrIguP3Q0m/exec";</script>
   <style>
-    html, body { margin: 0; height: 100%; background: #F7F6F2; }
-    iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
-    noscript p { font: 16px/1.5 system-ui, sans-serif; padding: 2rem; color: #243760; }
-  </style>
+/*
+ * Palette. Base navy sampled from the CV headings and name (#243760).
+ * Everything else is a working assumption, easy to swap here.
+ */
+:root {
+  --c-primary: #243760;      /* CV navy: headings, links, key numbers */
+  --c-primary-hover: #1A2A4D;
+  --c-primary-tint: #E6EAF2; /* navy at low strength: tags, selected backgrounds */
+  --c-accent: #9C4F17;       /* ochre "highlighter": results, active marker */
+  --c-accent-tint: #F4E8DC;
+  --c-bg: #F7F6F2;           /* warm paper, like a printed CV */
+  --c-surface: #FFFFFF;
+  --c-text: #1A1F2B;
+  --c-muted: #535B6B;
+  --c-rule: #D8D5CB;
+  --c-rule-strong: #243760;
+  --c-focus: #9C4F17;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --space-page: clamp(1.25rem, 4vw, 3rem);
+  --max: 72rem;
+  --header-h: 3.5rem;
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--c-primary); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 50;
+  background: var(--c-primary); color: #fff; padding: 0.6rem 1rem; border-radius: var(--radius);
+}
+.skip-link:focus { top: 0.75rem; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-page); }
+.app-status { padding-top: 6rem; padding-bottom: 6rem; color: var(--c-muted); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------ header */
+
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(247, 246, 242, 0.94);
+  border-bottom: 1px solid var(--c-rule);
+  padding-top: env(safe-area-inset-top);
+}
+@supports (backdrop-filter: blur(12px)) {
+  .site-header { background: rgba(247, 246, 242, 0.82); backdrop-filter: blur(12px) saturate(160%); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header { background: var(--c-bg); backdrop-filter: none; }
+}
+
+.header-row {
+  display: flex; align-items: center; gap: 1rem;
+  min-height: var(--header-h);
+}
+
+.wordmark {
+  font-weight: 700; color: var(--c-primary); text-decoration: none;
+  letter-spacing: -0.01em; white-space: nowrap; margin-right: auto;
+  padding: 0.5rem 0;
+}
+
+.nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; }
+
+.nav-link {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  padding: 0 0.7rem; border-radius: var(--radius);
+  color: var(--c-muted); text-decoration: none; font-size: 0.92rem; white-space: nowrap;
+  position: relative;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.nav-link[aria-current="true"] { color: var(--c-primary); font-weight: 600; }
+.nav-link[aria-current="true"]::after {
+  content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.45rem;
+  height: 2px; background: var(--c-accent); border-radius: 1px;
+}
+
+.nav-desktop { display: none; }
+.nav-mobile {
+  border-top: 1px solid var(--c-rule);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.nav-mobile::-webkit-scrollbar { display: none; }
+.nav-mobile .nav-list { padding: 0 calc(var(--space-page) - 0.7rem); }
+.nav-mobile .nav-link { scroll-snap-align: start; }
+
+@media (min-width: 60rem) {
+  .nav-desktop { display: block; }
+  .nav-mobile { display: none; }
+}
+
+/* language switch: a two-option segmented control */
+.lang {
+  display: inline-flex; padding: 3px; gap: 2px;
+  background: var(--c-surface); border: 1px solid var(--c-rule); border-radius: 999px;
+}
+.lang button {
+  font: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+  min-width: 2.75rem; min-height: 2.25rem; padding: 0 0.6rem;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--c-muted);
+  transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
+}
+.lang button[aria-pressed="true"] { background: var(--c-primary); color: #fff; }
+
+/* ------------------------------------------------------------ buttons */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0 1.15rem;
+  border-radius: var(--radius); border: 1px solid var(--c-primary);
+  font: inherit; font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out);
+}
+.btn-primary { background: var(--c-primary); color: #fff; }
+.btn-secondary { background: transparent; color: var(--c-primary); }
+.btn-small { min-height: 2.5rem; padding: 0 0.9rem; font-size: 0.88rem; }
+.btn[aria-disabled="true"], .btn:disabled {
+  cursor: not-allowed; background: transparent; color: var(--c-muted); border-color: var(--c-rule);
+}
+
+.btn:active:not([aria-disabled="true"]):not(:disabled),
+.lang button:active,
+.tab:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover { color: var(--c-primary); background: var(--c-primary-tint); }
+  .lang button:not([aria-pressed="true"]):hover { color: var(--c-primary); }
+  .btn-primary:hover { background: var(--c-primary-hover); border-color: var(--c-primary-hover); }
+  .btn-secondary:hover { background: var(--c-primary-tint); }
+  .ext:hover { text-decoration-thickness: 2px; }
+  .tab:not([aria-selected="true"]):hover { color: var(--c-primary); }
+}
+
+/* external link arrow, drawn in text so no icon set is needed */
+.ext::after { content: "\2197"; font-size: 0.8em; margin-left: 0.2em; text-decoration: none; display: inline-block; }
+
+/* ------------------------------------------------------------ sections */
+
+main { display: block; }
+
+.section { padding-top: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: calc(var(--header-h) + 3.25rem); }
+@media (min-width: 60rem) { .section { scroll-margin-top: calc(var(--header-h) + 1rem); } }
+
+.section-head {
+  display: grid; gap: 0.35rem;
+  border-bottom: 2px solid var(--c-rule-strong);
+  padding-bottom: 0.75rem; margin-bottom: 2rem;
+}
+.section-index { color: var(--c-accent); }
+.section-title {
+  margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.25rem); line-height: 1.15;
+  letter-spacing: -0.02em; color: var(--c-primary);
+}
+.section-title:focus { outline: none; }
+.section-lead { margin: 0 0 2rem; max-width: 44rem; color: var(--c-muted); }
+
+h3 { line-height: 1.3; letter-spacing: -0.01em; }
+
+/* ------------------------------------------------------------ hero */
+
+.hero { padding-top: clamp(2.5rem, 9vw, 6.5rem); }
+.hero-grid { display: grid; gap: 1.75rem; }
+.hero-photo { margin: 0; width: 7.5rem; }
+.hero-photo[hidden] { display: none; }
+.photo-frame { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--c-primary-tint); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 200ms ease; }
+.photo-frame img.is-loaded { opacity: 1; }
+@media (min-width: 60rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 17rem; gap: 4rem; align-items: end; }
+  .hero-photo { order: 2; width: 100%; }
+}
+.repo { display: block; margin-top: 0.2rem; font-size: 0.88rem; color: var(--c-muted); }
+.hero-eyebrow { color: var(--c-muted); margin: 0 0 1rem; }
+.hero-name {
+  margin: 0; color: var(--c-primary);
+  font-size: clamp(2.4rem, 8.5vw, 5.25rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.hero-role { margin: 1.25rem 0 0; font-weight: 600; max-width: 46rem; font-size: clamp(1rem, 2vw, 1.15rem); }
+.hero-summary { margin: 1rem 0 0; max-width: 40rem; color: var(--c-muted); font-size: 1.05rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.facts {
+  list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 2px solid var(--c-rule-strong);
+}
+.facts li { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--c-rule); }
+.facts li:nth-child(odd) { border-right: 1px solid var(--c-rule); }
+.facts li:nth-child(even) { padding-left: 1rem; }
+.fact-value { display: block; font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 700; color: var(--c-primary); line-height: 1.1; letter-spacing: -0.02em; }
+.fact-label { display: block; color: var(--c-muted); font-size: 0.9rem; margin-top: 0.25rem; }
+@media (min-width: 48rem) {
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .facts li { border-right: 1px solid var(--c-rule); padding-left: 1rem; border-bottom: 0; }
+  .facts li:first-child { padding-left: 0; }
+  .facts li:last-child { border-right: 0; }
+}
+
+/* ------------------------------------------------------------ about */
+
+.about-grid { display: grid; gap: 2.5rem; }
+.about-text p { margin: 0 0 1rem; font-size: 1.08rem; max-width: 40rem; }
+.teach-list { list-style: none; padding: 0; margin: 0; }
+.teach-list li { padding: 0.85rem 0; border-top: 1px solid var(--c-rule); display: grid; gap: 0.2rem; }
+.teach-list strong { color: var(--c-primary); }
+.teach-list span { color: var(--c-muted); font-size: 0.95rem; }
+.subhead { margin: 0 0 0.5rem; color: var(--c-muted); }
+@media (min-width: 60rem) { .about-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; } }
+
+/* ------------------------------------------------------------ teaching log */
+
+.role-line { margin: 0 0 0.2rem; font-weight: 600; }
+.role-meta { margin: 0 0 1.5rem; color: var(--c-muted); font-size: 0.95rem; }
+
+.tabs {
+  display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--c-rule); position: relative; margin-bottom: 0.5rem;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  font: inherit; font-family: var(--font-mono); font-size: 0.95rem; font-variant-numeric: tabular-nums;
+  min-height: 2.75rem; min-width: 4rem; padding: 0 0.9rem;
+  background: none; border: 0; cursor: pointer; color: var(--c-muted);
+  touch-action: manipulation;
+  transition: color 150ms ease, transform 160ms var(--ease-out);
+}
+.tab[aria-selected="true"] { color: var(--c-primary); font-weight: 700; }
+.tab-indicator {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 1px;
+  background: var(--c-accent); transform-origin: left center;
+  transition: transform 220ms var(--ease-out);
+}
+
+.log { list-style: none; margin: 0; padding: 0; }
+.log-item {
+  display: grid; gap: 0.25rem 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--c-rule);
+}
+.log-date { color: var(--c-muted); }
+.log-org { color: var(--c-accent); font-weight: 600; font-size: 0.9rem; }
+.log-title { margin: 0; font-size: 1.05rem; color: var(--c-text); overflow-wrap: anywhere; }
+.log-desc { margin: 0.25rem 0 0; color: var(--c-muted); max-width: 46rem; }
+@media (min-width: 48rem) { .log-item { grid-template-columns: 11rem minmax(0, 1fr); } .log-date { padding-top: 0.15rem; } }
+
+.tabpanel[hidden] { display: none; }
+.tabpanel.is-entering { animation: panel-in 200ms var(--ease-out); }
+@keyframes panel-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.community { margin-top: 2.5rem; }
+.plain-list { margin: 0; padding-left: 1.1rem; color: var(--c-text); }
+.plain-list li { margin: 0.4rem 0; }
+
+/* ------------------------------------------------------------ projects */
+
+.case { padding: 1.75rem 0; border-bottom: 1px solid var(--c-rule); }
+.case:first-child { padding-top: 0; }
+.case-title { margin: 0 0 1rem; font-size: clamp(1.2rem, 2.4vw, 1.45rem); color: var(--c-primary); }
+.case-grid { display: grid; gap: 1rem; margin: 0; }
+.case-grid dt { color: var(--c-muted); margin-bottom: 0.2rem; }
+.case-grid dd { margin: 0; }
+.case-result dd { color: var(--c-text); font-weight: 600; border-left: 3px solid var(--c-accent); padding-left: 0.75rem; }
+@media (min-width: 60rem) { .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.tag {
+  font-family: var(--font-mono); font-size: 0.76rem; padding: 0.2rem 0.55rem;
+  background: var(--c-primary-tint); color: var(--c-primary); border-radius: 4px; white-space: nowrap;
+}
+.note { color: var(--c-muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
+
+.hack-head { margin: 3rem 0 0.5rem; font-size: 1.2rem; color: var(--c-primary); }
+.table-wrap { overflow-x: auto; }
+table.hack { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.hack th { text-align: left; font-weight: 600; color: var(--c-muted); padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 2px solid var(--c-rule-strong); }
+.hack td { padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--c-rule); vertical-align: top; }
+.hack td:first-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--c-muted); width: 4rem; }
+.award { display: inline-block; margin-left: 0.4rem; font-size: 0.75rem; font-weight: 700; color: var(--c-accent); background: var(--c-accent-tint); padding: 0.05rem 0.45rem; border-radius: 4px; }
+@media (max-width: 40rem) {
+  table.hack thead { position: absolute; left: -9999px; }
+  table.hack, .hack tbody, .hack tr, .hack td { display: block; width: auto; }
+  .hack tr { padding: 0.85rem 0; border-bottom: 1px solid var(--c-rule); }
+  .hack td { border: 0; padding: 0.1rem 0; }
+  .hack td:first-child { width: auto; }
+  .hack td:nth-child(3) { color: var(--c-muted); font-size: 0.9rem; }
+}
+.hack td:nth-child(2) { font-weight: 600; }
+
+/* ------------------------------------------------------------ learning */
+
+.source-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem; background: var(--c-surface); border: 1px solid var(--c-rule); border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+.source-bar p { margin: 0; flex: 1 1 20rem; color: var(--c-muted); }
+.tracks { display: grid; gap: 2.5rem; }
+@media (min-width: 60rem) { .tracks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
+.track-head { border-top: 2px solid var(--c-rule-strong); padding-top: 0.75rem; }
+.track-day { color: var(--c-accent); }
+.track-title { margin: 0.25rem 0 0.5rem; font-size: 1.2rem; }
+.track-title a { text-decoration: none; }
+.track-goal { margin: 0 0 1rem; color: var(--c-muted); font-size: 0.95rem; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding: 0.6rem 0; border-top: 1px solid var(--c-rule); }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: 0.8rem; color: var(--c-muted); padding-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.steps a { font-weight: 600; }
+.steps p { margin: 0.1rem 0 0; color: var(--c-muted); font-size: 0.9rem; }
+
+/* ------------------------------------------------------------ gallery */
+
+.carousel { position: relative; }
+.gallery {
+  display: flex; gap: 1.25rem; list-style: none; padding: 0 0 0.75rem; margin: 0;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 4px; border-radius: var(--radius); }
+.gallery > li { flex: 0 0 min(85%, 24rem); scroll-snap-align: start; }
+.carousel-nav { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.5rem; }
+.carousel-nav[hidden] { display: none; }
+.carousel-btn {
+  width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--c-rule);
+  background: var(--c-surface); color: var(--c-primary); font-size: 1.1rem; line-height: 1; cursor: pointer;
+  display: grid; place-items: center; transition: background 150ms ease, opacity 150ms ease;
+}
+.carousel-btn:hover:not(:disabled) { background: var(--c-primary-tint); }
+.carousel-btn:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
+.carousel-btn:disabled { opacity: 0.35; cursor: default; }
+.shot { margin: 0; }
+.shot-frame {
+  aspect-ratio: 16 / 10; background: var(--c-primary-tint); border-radius: var(--radius); overflow: hidden;
+  display: grid; place-items: center; position: relative;
+}
+.shot-frame img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 200ms ease; }
+.shot-frame img.is-loaded { opacity: 1; }
+.shot-state { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--c-muted); font-size: 0.88rem; }
+.shot figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--c-muted); }
+.empty {
+  border: 1px dashed var(--c-rule); border-radius: var(--radius); padding: 2rem 1.5rem; background: var(--c-surface);
+  color: var(--c-muted); max-width: 44rem;
+}
+.empty strong { color: var(--c-text); display: block; margin-bottom: 0.35rem; }
+
+/* ------------------------------------------------------------ history */
+
+.history { display: grid; gap: 3rem; }
+@media (min-width: 60rem) { .history { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; } }
+.block-title { margin: 0 0 1rem; font-size: 1.1rem; color: var(--c-primary); }
+.job { padding: 1.25rem 0; border-top: 1px solid var(--c-rule); }
+.job:first-of-type { border-top: 0; padding-top: 0; }
+.job h4 { margin: 0; font-size: 1.05rem; }
+.job-org { margin: 0.1rem 0 0; font-weight: 600; color: var(--c-accent); font-size: 0.95rem; }
+.job-period { margin: 0.1rem 0 0.6rem; color: var(--c-muted); }
+.job ul { margin: 0; padding-left: 1.1rem; }
+.job li { margin: 0.3rem 0; }
+
+.rows { list-style: none; margin: 0 0 2.25rem; padding: 0; }
+.rows li { padding: 0.7rem 0; border-top: 1px solid var(--c-rule); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; }
+.rows .r-main { font-weight: 600; overflow-wrap: anywhere; }
+.rows .r-side { color: var(--c-muted); font-family: var(--font-mono); font-size: 0.8rem; white-space: nowrap; padding-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.rows .r-sub { grid-column: 1 / -1; color: var(--c-muted); font-size: 0.92rem; }
+
+.skill-groups { display: grid; gap: 1rem; }
+.skill-groups h4 { margin: 0 0 0.35rem; font-size: 0.95rem; }
+.skill-groups .tags { margin: 0; }
+
+.pubs { margin-top: 3rem; }
+.pubs ol { margin: 0; padding-left: 1.25rem; }
+.pubs li { margin: 0.55rem 0; }
+.pubs .venue { color: var(--c-muted); }
+
+/* ------------------------------------------------------------ contact & footer */
+
+.contact-lead { font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; letter-spacing: -0.01em; max-width: 40rem; margin: 0 0 1.5rem; }
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; max-width: 40rem; }
+.contact-list li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--c-rule); align-items: baseline; }
+.contact-list .c-label { color: var(--c-muted); }
+@media (min-width: 48rem) { .contact-list li { grid-template-columns: 9rem minmax(0, 1fr); } }
+.contact-list a, .contact-list .c-value { overflow-wrap: anywhere; font-weight: 600; }
+.unavailable { color: var(--c-muted); font-weight: 400 !important; font-style: italic; }
+
+.site-footer { margin-top: clamp(4rem, 10vw, 7rem); border-top: 2px solid var(--c-rule-strong); padding: 1.5rem 0 calc(2rem + env(safe-area-inset-bottom)); color: var(--c-muted); font-size: 0.9rem; }
+.footer-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+.footer-links a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+
+/* ------------------------------------------------------------ review mode */
+
+.review-banner { background: var(--c-accent-tint); color: var(--c-text); border-bottom: 1px solid var(--c-accent); padding: 0.6rem 0; font-size: 0.9rem; }
+.badge-review { display: inline-block; margin-left: 0.4rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-accent); border: 1px solid var(--c-accent); border-radius: 4px; padding: 0 0.35rem; vertical-align: middle; }
+
+.noscript { padding: 2rem var(--space-page); }
+
+/* ------------------------------------------------------------ motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-property: opacity, color, background-color, border-color !important; }
+  .tabpanel.is-entering { animation: panel-fade 150ms ease; }
+  @keyframes panel-fade { from { opacity: 0; } to { opacity: 1; } }
+  .btn:active, .lang button:active, .tab:active { transform: none !important; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --c-muted: #3B4250; --c-rule: #9A968C; }
+}
+
+@media print {
+  .site-header, .skip-link, .hero-actions, .tabs, .review-banner { display: none !important; }
+  .tabpanel[hidden] { display: block !important; }
+  body { background: #fff; }
+}
+</style>
+
 </head>
 <body>
-  <!-- The portfolio runs as a Google Apps Script web app; this page only gives it the custom domain. -->
-  <iframe src="https://script.google.com/macros/s/AKfycbxv85XE0oB_yYSS0YBcdE1BHQMuPqR8EynwbR-eCx7pDKJLDhdCI1IQjMgrIguP3Q0m/exec"
-          title="Portofolio Abel Kristanto Widodo" allow="clipboard-write"></iframe>
-  <noscript><p><a href="https://script.google.com/macros/s/AKfycbxv85XE0oB_yYSS0YBcdE1BHQMuPqR8EynwbR-eCx7pDKJLDhdCI1IQjMgrIguP3Q0m/exec">Buka portofolio</a></p></noscript>
+  <a class="skip-link" href="#main" data-i18n="skip">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div id="review-banner"></div>
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top" data-nav>Abel K. Widodo</a>
+      <nav class="nav-desktop" aria-label="Navigasi utama" data-i18n-aria="navLabel">
+        <ul class="nav-list" data-nav-list></ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Bahasa" data-i18n-aria="langLabel">
+        <button type="button" data-lang="id" aria-pressed="true" lang="id" title="Bahasa Indonesia">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
+    </div>
+    <nav class="nav-mobile" aria-label="Navigasi bagian" data-i18n-aria="navLabelMobile">
+      <ul class="nav-list" data-nav-list></ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="top"></div>
+    <div id="app"></div>
+    <noscript>
+      <div class="noscript">
+        <h1>Abel Kristanto Widodo</h1>
+        <p>Halaman ini memerlukan JavaScript. / This page needs JavaScript.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row" id="footer"></div>
+  </footer>
+
+  <script type="application/json" id="content-data"></script>
+  <script>
+(function () {
+  'use strict';
+
+  /* Content comes inline when Apps Script serves the page, or from the JSON API
+     (window.PORTFOLIO_API) when the static page on learning.abelkrw.my.id runs it. */
+  var API = window.PORTFOLIO_API || '';
+  var inline = (document.getElementById('content-data') || {}).textContent || '';
+  /* GET JSON from the API, retrying twice: Apps Script cold starts sometimes fail once. */
+  function getJson(url, tries) {
+    if (tries === undefined) tries = 2;
+    return fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error('http-' + r.status); return r.json(); })
+      .catch(function (err) {
+        if (tries <= 0) throw err;
+        return new Promise(function (res) { setTimeout(res, 1000); }).then(function () { return getJson(url, tries - 1); });
+      });
+  }
+  if (inline.trim()) {
+    start(JSON.parse(inline));
+  } else if (API) {
+    var appEl = document.getElementById('app');
+    var lang0 = /^en/i.test(navigator.language || '') ? 'en' : 'id';
+    var msg = { id: ['Memuat…', 'Konten gagal dimuat. Coba refresh halaman.'], en: ['Loading…', 'Content failed to load. Please refresh the page.'] }[lang0];
+    appEl.innerHTML = '<p class="wrap app-status" role="status">' + msg[0] + '</p>';
+    getJson(API + '?api=content')
+      .then(function (d) { if (!d || !d.ok) throw new Error('bad-response'); start(d.content); })
+      .catch(function () { appEl.innerHTML = '<p class="wrap app-status" role="alert">' + msg[1] + '</p>'; });
+  }
+
+  function start(DATA) {
+  var REVIEW = !!DATA.review;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Interface strings. Content strings live in Content.gs. */
+  var UI = {
+    id: {
+      skip: 'Lewati ke konten', navLabel: 'Navigasi utama', navLabelMobile: 'Navigasi bagian', langLabel: 'Bahasa',
+      nav: { about: 'Tentang', teaching: 'Pengajaran', projects: 'Proyek', learning: 'Materi Belajar', gallery: 'Dokumentasi', history: 'Riwayat', contact: 'Kontak' },
+      ctaWork: 'Lihat project', ctaContact: 'Let’s connect',
+      sAbout: 'Tentang', sTeaching: 'Teaching & mentoring', sProjects: 'Selected projects', sLearning: 'Materi belajar: Repository DataLab',
+      sGallery: 'Dokumentasi', sHistory: 'Experience, education & skills', sContact: 'Kontak',
+      teachingLead: 'Kelas corporate, public bootcamp, dan certification coaching, per tahun.',
+      yearsLabel: 'Pilih tahun',
+      projectsLead: 'Project dari CV: context, kontribusi, dan hasilnya.',
+      context: 'Context', contribution: 'Kontribusi', result: 'Impact', tools: 'Tools', repo: 'Repo',
+      hackathons: 'Hackathon & innovation program', thYear: 'Tahun', thEvent: 'Event', thOrg: 'Penyelenggara', thTopic: 'Topik',
+      learningSource: 'Buka GitBook', learningCreator: 'Profil creator di GitBook', learningDay: 'Jadwal YouTube: ',
+      galleryEmptyTitle: 'Dokumentasi lagi disiapin',
+      galleryEmpty: 'Foto dan screenshot kelas bakal muncul di sini setelah dipilih dan di-approve.',
+      galleryLoading: 'Loading gambar…', galleryError: 'Gambar gagal dimuat.', galleryPending: 'Nunggu approval',
+      galleryOffline: 'Preview lokal: gambar Drive cuma muncul di Apps Script.',
+      galleryPrev: 'Foto sebelumnya', galleryNext: 'Foto berikutnya', galleryTrack: 'Foto dokumentasi, geser ke kanan atau kiri',
+      experience: 'Experience', education: 'Pendidikan', certifications: 'Sertifikasi', awards: 'Awards',
+      skills: 'Skills', publications: 'Selected publications', development: 'Professional development', allPubs: 'Semua publikasi di Google Scholar',
+      contactLead: 'Butuh corporate training, mentoring, atau kolaborasi data & AI? Reach out lewat channel di bawah.',
+      unavailable: 'Link belum tersedia',
+      reviewBanner: 'Review mode: item bertanda “cek” masih perlu konfirmasi. Pengunjung nggak lihat banner ini.',
+      reviewBadge: 'cek'
+    },
+    en: {
+      skip: 'Skip to content', navLabel: 'Main navigation', navLabelMobile: 'Section navigation', langLabel: 'Language',
+      nav: { about: 'About', teaching: 'Teaching', projects: 'Projects', learning: 'Learning', gallery: 'Gallery', history: 'History', contact: 'Contact' },
+      ctaWork: 'View projects', ctaContact: 'Get in touch',
+      sAbout: 'About', sTeaching: 'Teaching & mentoring', sProjects: 'Selected projects', sLearning: 'Learning material: Repository DataLab',
+      sGallery: 'Documentation', sHistory: 'Experience, education & skills', sContact: 'Contact',
+      teachingLead: 'Corporate classes, public bootcamps and certification coaching, by year.',
+      yearsLabel: 'Choose a year',
+      projectsLead: 'Projects listed in the CV, with the context, contribution and results written there.',
+      context: 'Context', contribution: 'Contribution', result: 'Impact', tools: 'Tools', repo: 'Repo',
+      hackathons: 'Hackathons & innovation programs', thYear: 'Year', thEvent: 'Event', thOrg: 'Organizer', thTopic: 'Topic',
+      learningSource: 'Open GitBook', learningCreator: 'Creator profile on GitBook', learningDay: 'YouTube schedule: ',
+      galleryEmptyTitle: 'Documentation in preparation',
+      galleryEmpty: 'Class photos and screenshots will appear here once they are selected and approved for publication.',
+      galleryLoading: 'Loading image…', galleryError: 'The image could not be loaded.', galleryPending: 'Awaiting approval',
+      galleryOffline: 'Local preview: Drive images only load in Apps Script.',
+      galleryPrev: 'Previous photo', galleryNext: 'Next photo', galleryTrack: 'Documentation photos, scroll left or right',
+      experience: 'Experience', education: 'Education', certifications: 'Certifications', awards: 'Awards',
+      skills: 'Skills', publications: 'Selected publications', development: 'Professional development', allPubs: 'All publications on Google Scholar',
+      contactLead: 'Corporate training, mentoring or a data and AI collaboration? Reach out through any channel below.',
+      unavailable: 'Link not available yet',
+      reviewBanner: 'Review mode: items marked “check” need Abel’s confirmation before publishing. Visitors do not see this banner.',
+      reviewBadge: 'check'
+    }
+  };
+
+  var SECTIONS = ['about', 'teaching', 'projects', 'learning', 'gallery', 'history', 'contact'];
+
+  var state = {
+    lang: readLang(),
+    year: (DATA.teaching.years[0] || {}).year,
+    images: {}   // fileId -> { status: 'loading'|'done'|'error', url }
+  };
+
+  /* ---------------------------------------------------------- helpers */
+
+  function readLang() {
+    try {
+      var saved = window.localStorage.getItem('lang');
+      if (saved === 'id' || saved === 'en') return saved;
+    } catch (e) { /* storage blocked in some iframes */ }
+    return 'id';
+  }
+  function saveLang(l) { try { window.localStorage.setItem('lang', l); } catch (e) {} }
+
+  function t(v) {
+    if (v == null) return '';
+    if (typeof v === 'string') return v;
+    return v[state.lang] || v.id || '';
+  }
+  function u(key) { return UI[state.lang][key]; }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function safeUrl(url) {
+    return /^(https:\/\/|mailto:)/i.test(url || '') ? url : '';
+  }
+  function extLink(url, text, cls) {
+    var href = safeUrl(url);
+    if (!href) return '<span class="unavailable">' + esc(u('unavailable')) + '</span>';
+    var target = href.indexOf('mailto:') === 0 ? ' target="_top"' : ' target="_blank" rel="noopener noreferrer"';
+    var ext = href.indexOf('mailto:') === 0 ? '' : ' ext';
+    return '<a class="' + (cls || '') + ext + '" href="' + esc(href) + '"' + target + '>' + esc(text) + '</a>';
+  }
+  function badge(show) { return show && REVIEW ? '<span class="badge-review">' + esc(u('reviewBadge')) + '</span>' : ''; }
+  function tags(list) {
+    if (!list || !list.length) return '';
+    return '<ul class="tags">' + list.map(function (x) { return '<li class="tag">' + esc(t(x)) + '</li>'; }).join('') + '</ul>';
+  }
+  function head(id, index, title) {
+    return '<div class="section-head"><span class="section-index mono num">' + index + '</span>' +
+      '<h2 class="section-title" id="' + id + '-title" tabindex="-1">' + esc(title) + '</h2></div>';
+  }
+
+  /* ---------------------------------------------------------- sections */
+
+  function renderHero() {
+    var h = DATA.hero;
+    var photo = DATA.photo ? '<figure class="hero-photo"><div class="photo-frame" data-file="' + esc(DATA.photo.id) + '">' +
+      photoImg() + '</div></figure>' : '';
+    return '<section class="hero wrap" aria-labelledby="hero-name"><div class="hero-grid">' + photo + '<div class="hero-text">' +
+      '<p class="hero-eyebrow mono">' + esc(t(h.eyebrow)) + '</p>' +
+      '<h1 class="hero-name" id="hero-name">' + esc(DATA.meta.name) + '</h1>' +
+      '<p class="hero-role">' + esc(t(h.role)) + '</p>' +
+      '<p class="hero-summary">' + esc(t(h.summary)) + '</p>' +
+      '<div class="hero-actions">' +
+        '<a class="btn btn-primary" href="#projects" data-nav>' + esc(u('ctaWork')) + '</a>' +
+        '<a class="btn btn-secondary" href="#contact" data-nav>' + esc(u('ctaContact')) + '</a>' +
+      '</div></div></div>' +
+      '<ul class="facts">' + h.facts.map(function (f) {
+        return '<li><span class="fact-value num">' + esc(f.value) + '</span><span class="fact-label">' + esc(t(f.label)) + '</span></li>';
+      }).join('') + '</ul>' +
+    '</section>';
+  }
+
+  function photoImg() {
+    var img = state.images[DATA.photo.id];
+    return img && img.status === 'done'
+      ? '<img class="is-loaded" src="' + esc(img.url) + '" alt="' + esc(t(DATA.photo.alt)) + '" decoding="async">'
+      : '';
+  }
+
+  function renderAbout() {
+    var a = DATA.about;
+    return '<section class="section wrap" id="about" aria-labelledby="about-title">' + head('about', '01', u('sAbout')) +
+      '<div class="about-grid">' +
+        '<div class="about-text">' + a.paragraphs.map(function (p) { return '<p>' + esc(t(p)) + '</p>'; }).join('') + '</div>' +
+        '<div><h3 class="subhead mono">' + esc(t(a.teachHeading)) + '</h3><ul class="teach-list">' +
+          a.teach.map(function (x) { return '<li><strong>' + esc(t(x.title)) + '</strong><span>' + esc(t(x.desc)) + '</span></li>'; }).join('') +
+        '</ul></div>' +
+      '</div></section>';
+  }
+
+  function renderTeaching() {
+    var tg = DATA.teaching;
+    var tabs = tg.years.map(function (y) {
+      var sel = y.year === state.year;
+      return '<button type="button" role="tab" class="tab" id="tab-' + y.year + '" aria-controls="panel-' + y.year + '"' +
+        ' aria-selected="' + sel + '" tabindex="' + (sel ? '0' : '-1') + '" data-year="' + y.year + '">' + y.year + '</button>';
+    }).join('');
+    var panels = tg.years.map(function (y) {
+      return '<div class="tabpanel" role="tabpanel" id="panel-' + y.year + '" aria-labelledby="tab-' + y.year + '"' +
+        (y.year === state.year ? '' : ' hidden') + '><ol class="log">' + y.items.map(function (it) {
+          return '<li class="log-item"><span class="log-date mono num">' + esc(t(it.date)) + '</span><div>' +
+            '<span class="log-org">' + esc(t(it.org)) + '</span>' +
+            '<h3 class="log-title">' + esc(t(it.title)) + '</h3>' +
+            (it.desc ? '<p class="log-desc">' + esc(t(it.desc)) + '</p>' : '') +
+            (it.links && it.links.length ? '<p class="log-desc">' + it.links.map(function (l) { return extLink(l.url, t(l.label)); }).join(' · ') + '</p>' : '') +
+          '</div></li>';
+        }).join('') + '</ol></div>';
+    }).join('');
+
+    return '<section class="section wrap" id="teaching" aria-labelledby="teaching-title">' + head('teaching', '02', u('sTeaching')) +
+      '<p class="role-line">' + esc(t(tg.role)) + '</p><p class="role-meta">' + esc(t(tg.period)) + '</p>' +
+      '<div class="tabs" role="tablist" aria-label="' + esc(u('yearsLabel')) + '">' + tabs + '<span class="tab-indicator" aria-hidden="true"></span></div>' +
+      panels +
+      '<div class="community"><h3 class="subhead mono">' + esc(t(tg.communityHeading)) + '</h3><ul class="plain-list">' +
+        tg.community.map(function (c) { return '<li>' + esc(t(c)) + '</li>'; }).join('') +
+      '</ul></div></section>';
+  }
+
+  function renderProjects() {
+    var cases = DATA.projects.map(function (p) {
+      return '<article class="case" aria-labelledby="case-' + esc(p.key) + '">' +
+        '<h3 class="case-title" id="case-' + esc(p.key) + '">' + esc(t(p.title)) + '</h3>' +
+        '<dl class="case-grid">' +
+          '<div><dt class="mono">' + esc(u('context')) + '</dt><dd>' + esc(t(p.context)) + '</dd></div>' +
+          '<div><dt class="mono">' + esc(u('contribution')) + '</dt><dd>' + esc(t(p.contribution)) + '</dd></div>' +
+          '<div class="case-result"><dt class="mono">' + esc(u('result')) + '</dt><dd>' + esc(t(p.result)) + '</dd></div>' +
+        '</dl>' + tags(p.tools) +
+        (p.toolsNote && REVIEW ? '<p class="note">' + esc(t(p.toolsNote)) + badge(true) + '</p>' : '') +
+        (p.links && p.links.length ? '<p class="note">' + p.links.map(function (l) { return extLink(l.url, t(l.label)); }).join(' · ') + '</p>' : '') +
+      '</article>';
+    }).join('');
+
+    var rows = DATA.hackathons.map(function (h) {
+      return '<tr><td>' + esc(h.year) + '</td><td>' + esc(h.event) + (h.award ? '<span class="award">' + esc(h.award) + '</span>' : '') +
+        '</td><td>' + esc(t(h.org)) + '</td><td>' + esc(t(h.topic)) +
+        (h.link ? ' <span class="repo">' + esc(u('repo')) + ': ' + extLink(h.link.url, h.link.label) + '</span>' : '') + '</td></tr>';
+    }).join('');
+
+    return '<section class="section wrap" id="projects" aria-labelledby="projects-title">' + head('projects', '03', u('sProjects')) +
+      '<p class="section-lead">' + esc(u('projectsLead')) + '</p>' + cases +
+      '<h3 class="hack-head">' + esc(u('hackathons')) + '</h3><p class="section-lead">' + esc(t(DATA.hackathonsIntro)) + '</p>' +
+      '<div class="table-wrap"><table class="hack"><thead><tr><th scope="col">' + esc(u('thYear')) + '</th><th scope="col">' + esc(u('thEvent')) +
+      '</th><th scope="col">' + esc(u('thOrg')) + '</th><th scope="col">' + esc(u('thTopic')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '</section>';
+  }
+
+  function renderLearning() {
+    var L = DATA.learning;
+    var base = L.url;
+    var tracks = L.tracks.map(function (tr) {
+      return '<div class="track"><div class="track-head">' +
+        '<span class="track-day mono">' + esc(u('learningDay') + t(tr.day)) + '</span>' +
+        '<h3 class="track-title">' + extLink(tr.url, tr.title) + '</h3>' +
+        '<p class="track-goal">' + esc(t(tr.goal)) + '</p></div>' +
+        '<ol class="steps">' + tr.pages.map(function (p) {
+          return '<li><div>' + extLink(base + p.path, p.title) + '<p>' + esc(t(p.summary)) + '</p></div></li>';
+        }).join('') + '</ol></div>';
+    }).join('');
+
+    return '<section class="section wrap" id="learning" aria-labelledby="learning-title">' + head('learning', '04', u('sLearning')) +
+      '<div class="source-bar"><p>' + esc(t(L.intro)) + ' ' + esc(t(L.howTo)) + '</p>' +
+        '<a class="btn btn-secondary btn-small ext" href="' + esc(L.url) + '" target="_blank" rel="noopener noreferrer">' + esc(u('learningSource')) + '</a>' +
+      '</div>' +
+      '<div class="tracks">' + tracks + '</div>' +
+      '<p class="note">' + extLink(L.creatorUrl, u('learningCreator')) + '</p>' +
+    '</section>';
+  }
+
+  function renderGallery() {
+    var G = DATA.gallery;
+    var body;
+    if (!G.items.length) {
+      body = '<div class="empty" role="status"><strong>' + esc(u('galleryEmptyTitle')) + '</strong>' + esc(u('galleryEmpty')) + '</div>';
+    } else {
+      body = '<div class="carousel"><ul class="gallery" id="gallery-track" tabindex="0" aria-label="' + esc(u('galleryTrack')) + '">' + G.items.map(function (it) {
+        var img = state.images[it.id] || {};
+        var stateText = !it.approved ? u('galleryPending')
+          : img.status === 'error' ? u('galleryError')
+          : img.status === 'offline' ? u('galleryOffline')
+          : img.status === 'done' ? '' : u('galleryLoading');
+        return '<li><figure class="shot"><div class="shot-frame" data-file="' + esc(it.id) + '" data-approved="' + (it.approved ? '1' : '0') + '">' +
+          (img.status === 'done' ? '<img class="is-loaded" src="' + esc(img.url) + '" alt="' + esc(t(it.alt)) + '" decoding="async">' : '') +
+          (stateText ? '<span class="shot-state" role="status">' + esc(stateText) + '</span>' : '') +
+          '</div><figcaption>' + esc(t(it.caption)) + badge(!it.approved) +
+          (REVIEW && it.source ? '<br><span class="mono">' + esc(it.source) + '</span>' : '') +
+          '</figcaption></figure></li>';
+      }).join('') + '</ul>' +
+        '<div class="carousel-nav">' +
+        '<button type="button" class="carousel-btn" data-scroll="-1" aria-controls="gallery-track" aria-label="' + esc(u('galleryPrev')) + '"><span aria-hidden="true">←</span></button>' +
+        '<button type="button" class="carousel-btn" data-scroll="1" aria-controls="gallery-track" aria-label="' + esc(u('galleryNext')) + '"><span aria-hidden="true">→</span></button>' +
+        '</div></div>';
+    }
+    return '<section class="section wrap" id="gallery" aria-labelledby="gallery-title">' + head('gallery', '05', u('sGallery')) +
+      '<p class="section-lead">' + esc(t(G.intro)) + '</p>' + body + '</section>';
+  }
+
+  function renderHistory() {
+    var jobs = DATA.experience.map(function (j) {
+      return '<div class="job"><h4>' + esc(t(j.role)) + '</h4><p class="job-org">' + esc(t(j.org)) + '</p>' +
+        '<p class="job-period mono num">' + esc(t(j.period)) + '</p>' +
+        '<ul>' + j.points.map(function (p) { return '<li>' + esc(t(p)) + '</li>'; }).join('') + '</ul>' + tags(j.tools) + '</div>';
+    }).join('');
+
+    function rows(list, main, side, sub) {
+      return '<ul class="rows">' + list.map(function (x) {
+        return '<li><span class="r-main">' + esc(t(main(x))) + '</span><span class="r-side">' + esc(t(side(x))) + '</span>' +
+          (sub(x) ? '<span class="r-sub">' + esc(t(sub(x))) + '</span>' : '') + '</li>';
+      }).join('') + '</ul>';
+    }
+
+    var edu = '<ul class="rows">' + DATA.education.map(function (e) {
+      return '<li><span class="r-main">' + esc(t(e.school)) + badge(e.review) + '</span><span class="r-side">' + esc(t(e.period)) + '</span>' +
+        '<span class="r-sub"><strong>' + esc(t(e.degree)) + '</strong>. ' + esc(t(e.note)) + '</span></li>';
+    }).join('') + '</ul>';
+
+    var skills = '<div class="skill-groups">' + DATA.skills.map(function (g) {
+      return '<div><h4>' + esc(t(g.group)) + '</h4>' + tags(g.items) + '</div>';
+    }).join('') + '</div>';
+
+    var pubs = '<div class="pubs"><h3 class="block-title">' + esc(u('publications')) + '</h3><p class="section-lead">' + esc(t(DATA.publicationsIntro)) + '</p><ol>' +
+      DATA.publications.map(function (p) {
+        return '<li>' + esc(p.title) + ' <span class="venue">— ' + esc(p.venue) + ', <span class="num">' + esc(p.year) + '</span></span></li>';
+      }).join('') + '</ol>' +
+      (DATA.publicationsUrl ? '<p class="note">' + extLink(DATA.publicationsUrl, u('allPubs')) + '</p>' : '') + '</div>';
+
+    return '<section class="section wrap" id="history" aria-labelledby="history-title">' + head('history', '06', u('sHistory')) +
+      '<div class="history">' +
+        '<div><h3 class="block-title">' + esc(u('experience')) + '</h3>' + jobs +
+          '<h3 class="block-title" style="margin-top:2.5rem">' + esc(u('education')) + '</h3>' + edu + '</div>' +
+        '<div>' +
+          '<h3 class="block-title">' + esc(u('certifications')) + '</h3>' +
+          rows(DATA.certifications, function (c) { return c.name; }, function (c) { return c.date; }, function (c) { return c.issuer; }) +
+          '<h3 class="block-title">' + esc(u('awards')) + '</h3>' +
+          rows(DATA.awards, function (a) { return a.name; }, function (a) { return a.year; }, function (a) { return a.by; }) +
+          '<h3 class="block-title">' + esc(u('skills')) + '</h3>' + skills +
+          '<h3 class="block-title" style="margin-top:2.25rem">' + esc(u('development')) + '</h3>' +
+          rows(DATA.development, function (d) { return d.name; }, function (d) { return d.year; }, function (d) { return d.note ? t(d.by) + ' · ' + t(d.note) : d.by; }) +
+        '</div>' +
+      '</div>' + pubs + '</section>';
+  }
+
+  function renderContact() {
+    var list = DATA.contact.map(function (c) {
+      var value = c.url ? extLink(c.url, c.value || c.url) : '<span class="unavailable">' + esc(u('unavailable')) + '</span>';
+      return '<li><span class="c-label mono">' + esc(t(c.label)) + '</span><span>' + value + badge(c.status !== 'public') + '</span></li>';
+    }).join('');
+    return '<section class="section wrap" id="contact" aria-labelledby="contact-title">' + head('contact', '07', u('sContact')) +
+      '<p class="contact-lead">' + esc(u('contactLead')) + '</p><ul class="contact-list">' + list + '</ul></section>';
+  }
+
+  function renderFooter() {
+    var year = new Date().getFullYear();
+    var links = DATA.contact.filter(function (c) { return c.status === 'public' && c.url && c.key !== 'email'; })
+      .map(function (c) { return { label: t(c.label), url: c.url }; });
+    links.push({ label: 'Repository DataLab', url: DATA.learning.url });
+    document.getElementById('footer').innerHTML =
+      '<p>© <span class="num">' + year + '</span> ' + esc(DATA.meta.name) + '</p>' +
+      '<ul class="footer-links">' + links.map(function (l) { return '<li>' + extLink(l.url, l.label) + '</li>'; }).join('') + '</ul>';
+  }
+
+  function renderNav() {
+    var html = SECTIONS.map(function (id) {
+      return '<li><a class="nav-link" href="#' + id + '" data-nav data-section="' + id + '">' + esc(UI[state.lang].nav[id]) + '</a></li>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav-list]'), function (ul) { ul.innerHTML = html; });
+  }
+
+  function renderStatic() {
+    document.documentElement.lang = state.lang;
+    document.title = t(DATA.meta.title);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) { el.textContent = u(el.getAttribute('data-i18n')); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function (el) { el.setAttribute('aria-label', u(el.getAttribute('data-i18n-aria'))); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang)); });
+    document.getElementById('review-banner').innerHTML = REVIEW ? '<div class="review-banner"><div class="wrap">' + esc(u('reviewBanner')) + '</div></div>' : '';
+  }
+
+  function render() {
+    renderStatic();
+    renderNav();
+    document.getElementById('app').innerHTML =
+      renderHero() + renderAbout() + renderTeaching() + renderProjects() + renderLearning() + renderGallery() + renderHistory() + renderContact();
+    renderFooter();
+    placeIndicator(false);
+    observeSections();
+    loadImages();
+    updateCarousel();
+  }
+
+  /* ---------------------------------------------------------- tabs */
+
+  function placeIndicator(animate) {
+    var bar = document.querySelector('.tab-indicator');
+    var tab = document.querySelector('.tab[aria-selected="true"]');
+    if (!bar || !tab) return;
+    if (!animate) bar.style.transition = 'none';
+    bar.style.transform = 'translateX(' + tab.offsetLeft + 'px) scaleX(' + tab.offsetWidth + ')';
+    if (!animate) { bar.getBoundingClientRect(); bar.style.transition = ''; }
+  }
+
+  function selectYear(year, focus) {
+    if (year === state.year) return;
+    state.year = year;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+      var on = b.getAttribute('data-year') === year;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.tabpanel'), function (p) {
+      var on = p.id === 'panel-' + year;
+      p.hidden = !on;
+      p.classList.remove('is-entering');
+      if (on) { void p.offsetWidth; p.classList.add('is-entering'); }
+    });
+    placeIndicator(true);
+  }
+
+  /* ---------------------------------------------------------- navigation */
+
+  function goTo(hash) {
+    var id = hash.replace('#', '');
+    var target = id === 'top' ? document.getElementById('top') : document.getElementById(id);
+    if (!target) return;
+    var smooth = !(reduceMotion && reduceMotion.matches);
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    var heading = document.getElementById(id + '-title');
+    if (heading) heading.focus({ preventScroll: true });
+  }
+
+  var observer;
+  function observeSections() {
+    if (observer) observer.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (a) {
+          var on = a.getAttribute('data-section') === id;
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (on && a.closest('.nav-mobile')) {
+            var strip = a.closest('.nav-mobile');
+            var r = a.getBoundingClientRect(), s = strip.getBoundingClientRect();
+            if (r.left < s.left || r.right > s.right) strip.scrollLeft += r.left - s.left - 16;
+          }
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    SECTIONS.forEach(function (id) { var el = document.getElementById(id); if (el) observer.observe(el); });
+  }
+
+  /* ---------------------------------------------------------- gallery images */
+
+  var imgObserver;
+  function loadImages() {
+    var frames = document.querySelectorAll('.shot-frame[data-approved="1"], .photo-frame');
+    if (!frames.length) return;
+    if (imgObserver) imgObserver.disconnect();
+    var start = function (frame) {
+      var id = frame.getAttribute('data-file');
+      if (state.images[id]) return;
+      if (!(window.google && google.script && google.script.run)) {
+        if (window.PREVIEW_IMAGES && window.PREVIEW_IMAGES[id]) {
+          state.images[id] = { status: 'done', url: window.PREVIEW_IMAGES[id] };
+          updateFrame(id);
+          return;
+        }
+        if (API) {
+          state.images[id] = { status: 'loading' };
+          getJson(API + '?api=image&id=' + encodeURIComponent(id))
+            .then(function (d) {
+              state.images[id] = d && d.ok ? { status: 'done', url: d.url } : { status: 'error' };
+              updateFrame(id);
+            })
+            .catch(function () { state.images[id] = { status: 'error' }; updateFrame(id); });
+          return;
+        }
+        state.images[id] = { status: 'offline' };
+        updateFrame(id);
+        return;
+      }
+      state.images[id] = { status: 'loading' };
+      google.script.run
+        .withSuccessHandler(function (url) { state.images[id] = { status: 'done', url: url }; updateFrame(id); })
+        .withFailureHandler(function () { state.images[id] = { status: 'error' }; updateFrame(id); })
+        .getGalleryImage(id);
+    };
+    if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(frames, start); return; }
+    imgObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { imgObserver.unobserve(e.target); start(e.target); } });
+    }, { rootMargin: '300px 0px' });
+    Array.prototype.forEach.call(frames, function (f) { imgObserver.observe(f); });
+  }
+
+  function updateFrame(id) {
+    var frame = document.querySelector('[data-file="' + id + '"]');
+    if (!frame) return;
+    var item = DATA.photo && DATA.photo.id === id ? DATA.photo : DATA.gallery.items.filter(function (x) { return x.id === id; })[0];
+    var img = state.images[id];
+    var status = frame.querySelector('.shot-state');
+    if (img.status === 'done') {
+      var el = new Image();
+      el.alt = t(item.alt);
+      el.decoding = 'async';
+      el.onload = function () { el.classList.add('is-loaded'); if (status) status.remove(); };
+      el.onerror = function () { state.images[id] = { status: 'error' }; if (status) status.textContent = u('galleryError'); };
+      el.src = img.url;
+      frame.insertBefore(el, frame.firstChild);
+    } else if (frame.classList.contains('photo-frame')) {
+      if (img.status === 'error') frame.parentNode.hidden = true;
+    } else if (status) {
+      status.textContent = img.status === 'offline' ? u('galleryOffline') : u('galleryError');
+    }
+  }
+
+  /* ---------------------------------------------------------- gallery carousel */
+
+  function scrollGallery(dir) {
+    var track = document.getElementById('gallery-track');
+    if (!track) return;
+    var item = track.querySelector('li');
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    var stepPx = item ? item.getBoundingClientRect().width + gap : track.clientWidth;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({ left: dir * stepPx, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function updateCarousel() {
+    var track = document.getElementById('gallery-track');
+    if (!track) return;
+    var max = track.scrollWidth - track.clientWidth;
+    var prev = document.querySelector('[data-scroll="-1"]');
+    var next = document.querySelector('[data-scroll="1"]');
+    if (prev) prev.disabled = track.scrollLeft <= 2;
+    if (next) next.disabled = track.scrollLeft >= max - 2;
+    var nav = track.parentNode.querySelector('.carousel-nav');
+    if (nav) nav.hidden = max <= 2;
+  }
+
+  document.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'gallery-track') updateCarousel(); }, true);
+  window.addEventListener('resize', updateCarousel);
+
+  /* ---------------------------------------------------------- events */
+
+  document.addEventListener('click', function (e) {
+    var nav = e.target.closest('[data-nav]');
+    if (nav) {
+      e.preventDefault();
+      goTo(nav.getAttribute('href'));
+      return;
+    }
+    var tab = e.target.closest('.tab');
+    if (tab) { selectYear(tab.getAttribute('data-year'), false); return; }
+    var step = e.target.closest('[data-scroll]');
+    if (step) { scrollGallery(Number(step.getAttribute('data-scroll'))); return; }
+    var langBtn = e.target.closest('[data-lang]');
+    if (langBtn) {
+      var l = langBtn.getAttribute('data-lang');
+      if (l === state.lang) return;
+      state.lang = l;
+      saveLang(l);
+      render();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tab = e.target.closest && e.target.closest('.tab');
+    if (!tab) return;
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var i = tabs.indexOf(tab), next = null;
+    if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+    else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+    else if (e.key === 'Home') next = tabs[0];
+    else if (e.key === 'End') next = tabs[tabs.length - 1];
+    if (next) { e.preventDefault(); selectYear(next.getAttribute('data-year'), true); }
+  });
+
+  /* The last section can be too short to reach the observer band: mark it at page end. */
+  window.addEventListener('scroll', function () {
+    if (Math.ceil(window.scrollY + window.innerHeight) < document.documentElement.scrollHeight - 2) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (a) {
+      if (a.getAttribute('data-section') === 'contact') a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }, { passive: true });
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { placeIndicator(false); }, 100);
+  });
+
+  render();
+  }
+})();
+</script>
+
 </body>
 </html>
